@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FiveM Hub – DLSS 5.2, Citizens Realistas y Optimización</title>
+<style>
+:root{--bg:#090b10;--card:#131722;--line:#252c3d;--tx:#e8ecf5;--mut:#98a2b8;--ac:#ff7a1a;--ac2:#ffb347;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f5fa;--card:#fff;--line:#dde1ee;--tx:#141823;--mut:#586178}}
+:root[data-theme="dark"]{--bg:#090b10;--card:#131722;--line:#252c3d;--tx:#e8ecf5;--mut:#98a2b8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-weight:800;font-size:20px}.logo b{color:var(--ac)}
+nav a{color:var(--mut);text-decoration:none;margin-left:14px;font-size:14px;transition:.2s}nav a:hover{color:var(--ac)}
+.hero{padding:44px 0 26px;text-align:center}
+.hero h1{font-size:clamp(30px,7vw,56px);line-height:1.08;margin:0 0 12px}
+.hero h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+@keyframes sh{to{background-position:200%}}
+.hero p{color:var(--mut);max-width:580px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--ac);color:#111;font-weight:700;border:0;border-radius:10px;padding:12px 20px;text-decoration:none;cursor:pointer;font-size:15px;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,122,26,.35)}.btn:active{transform:scale(.96)}
+.btn.o{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 20px;min-width:120px}
+.stat b{display:block;font-size:26px;color:var(--ac)}.stat small{color:var(--mut)}
+h2{font-size:27px;margin:50px 0 6px}.sub{color:var(--mut);margin:0 0 18px}
+.rv{opacity:0;transform:translateY(24px);transition:.6s}.rv.in{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-5px);border-color:var(--ac)}
+.card h3{margin:0 0 6px;font-size:18px}
+.tag{display:inline-block;font-size:12px;color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:1px 9px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;font:inherit;font-size:14px;transition:.2s}
+.tab.on{background:var(--ac);color:#111;border-color:var(--ac);font-weight:700}
+.panel{display:none;animation:fi .4s}.panel.on{display:block}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+ol{padding-left:20px;color:var(--mut)}li{margin:5px 0}
+.steps li{cursor:pointer;transition:.2s}.steps li.d{text-decoration:line-through;opacity:.5}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.price{font-size:28px;font-weight:800;margin:6px 0}
+ul.f{list-style:none;padding:0;margin:0 0 14px;color:var(--mut);font-size:14px}ul.f li:before{content:"✓ ";color:var(--ac)}
+.opt,.co{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.seg button{flex:1;min-width:90px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;font:inherit;transition:.2s}
+.seg button.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;color:var(--ac2);margin:10px 0}
+.fps{font-size:34px;font-weight:800;color:var(--ac)}
+.cart{position:sticky;bottom:10px;z-index:5;background:var(--card);border:1px solid var(--ac);border-radius:14px;padding:12px 16px;margin:24px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+input,select{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;margin:4px 0 10px}
+label{font-size:13px;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:var(--ac);color:#111;font-weight:700;padding:10px 18px;border-radius:99px;opacity:0;transition:.3s;z-index:9;pointer-events:none}
+#toast.s{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var(--mut);font-size:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="toast"></div>
+<div class="w">
+<nav><div class="logo">Five<b>M</b> Hub</div><div><a href="#tutoriales">Tutoriales</a><a href="#optimiza">Optimizar</a><a href="#configs">Configs</a><a href="#packs">Packs</a><a href="#compradores">Compradores</a></div></nav>
+
+<section class="hero">
+<h1>FiveM <span>realista y fluido</span></h1>
+<p>DLSS 5.2, citizens realistas estilo streamer, optimización y las mejores configuraciones. Todo con tutorial y vídeo.</p>
+<a class="btn" href="#packs">Ver packs</a> <a class="btn o" href="#optimiza">Optimiza tu PC</a>
+<div class="stats"><div class="stat"><b data-n="5">0</b><small>Packs</small></div><div class="stat"><b data-n="12">0</b><small>Tutoriales</small></div><div class="stat"><b data-n="60">0</b><small>% más FPS*</small></div></div>
+<small style="color:var(--mut)">*Depende de tu equipo.</small>
+</section>
+
+<h2 id="tutoriales" class="rv">Tutoriales</h2>
+<p class="sub rv">Toca cada paso para marcarlo como hecho.</p>
+<div class="tabs" id="tt"></div>
+<div id="tp" class="rv"></div>
+
+<h2 id="optimiza" class="rv">Optimizador de FPS</h2>
+<p class="sub rv">Elige tu tarjeta gráfica y te recomiendo ajustes.</p>
+<div class="opt rv">
+<label>Tu gráfica</label>
+<div class="seg" id="gp"><button data-g="0">Básica (GTX 1650 o menos)</button><button data-g="1" class="on">Media (RTX 3060)</button><button data-g="2">Alta (RTX 4070+)</button></div>
+<label>Objetivo</label>
+<div class="seg" id="ob"><button data-o="0">Máximos FPS</button><button data-o="1" class="on">Equilibrado</button><button data-o="2">Máxima calidad</button></div>
+<div>FPS estimados: <span class="fps" id="fp">0</span></div>
+<div class="bar"><i id="fb"></i></div>
+<pre id="rec"></pre>
+<button class="btn" id="cp">Copiar ajustes</button>
+</div>
+
+<h2 id="configs" class="rv">Mejores configuraciones</h2>
+<div class="grid" id="cg"></div>
+
+<h2 id="packs" class="rv">Packs</h2>
+<div class="tabs" id="pf"></div>
+<div class="grid" id="pg"></div>
+
+<div class="cart"><div><b id="cn">0 packs</b> · Total <b id="ct">0 €</b></div><a class="btn" href="#pedido">Finalizar pedido</a></div>
+
+<h2 id="pedido" class="rv">Tu pedido</h2>
+<div class="co rv">
+<label>Tu nombre o Discord</label><input id="nm" placeholder="Nombre">
+<label>Tu email (para recibir tu código de acceso)</label><input id="cem" type="email" placeholder="tu@correo.com">
+<div id="paybox">
+<label>Pago preferido</label>
+<div class="seg" id="pmx"><button data-p="PayPal" class="on">PayPal</button><button data-p="Tarjeta">Tarjeta</button><button data-p="Bizum">Bizum</button></div>
+<div id="ppbox"><p class="sub">Pagas directo en PayPal, con el importe ya puesto. Luego confirma tu pedido abajo.</p><a class="btn" id="ppl" target="_blank" rel="noopener" href="#">Pagar con PayPal</a></div>
+<div id="tjbox" style="display:none"><p class="sub">Pídeme el enlace de pago seguro con tarjeta y te lo envío.</p></div>
+</div>
+<p class="sub" id="freemsg" style="display:none">Tu pedido es gratis 🎉 No hace falta pagar nada: al confirmar, te mando tu código de acceso directo al email.</p>
+<button class="btn" id="send" style="margin-top:12px">Enviar pedido por WhatsApp</button>
+<div class="row"><a class="btn o" id="dc" target="_blank" rel="noopener" href="#">Discord</a><a class="btn o" id="em" href="#">Email</a></div>
+<p class="sub" style="margin-top:12px">Tu pedido me llega con los packs elegidos y te respondo con el pago y la descarga.</p>
+</div>
+<h2 id="compradores" class="rv">Zona de compradores</h2>
+<div class="co rv"><p class="sub">¿Ya compraste el Pack DLSS 5.2? Introduce el código que te envié por WhatsApp para ver el vídeo y la descarga.</p>
+<input id="ac" placeholder="Tu código de acceso" autocomplete="off">
+<button class="btn" id="un">Desbloquear</button>
+<div id="ul" style="display:none;margin-top:14px"><div class="row"><a class="btn" id="lv" target="_blank" rel="noopener" href="#">▶ Vídeo del tutorial</a><a class="btn o" id="ld" target="_blank" rel="noopener" href="#">⬇ Descargar DLSS 5.2</a></div></div></div>
+<footer>© FiveM Hub · No afiliado con Rockstar Games, Take-Two ni Cfx.re.</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<script>
+var CFG={whatsapp:"34600000000",discord:"https://discord.gg/TUINVITE",email:"tucorreo@example.com",m:"€"};
+var EMAILJS={pub:"LVw1zgIshSzDPtdBN",service:"service_ugit3pa",template:"template_wbtsm8x"};
+try{emailjs.init({publicKey:EMAILJS.pub})}catch(e){}
+var $=function(i){return document.getElementById(i)};
+function toast(t){var e=$("toast");e.textContent=t;e.className="s";setTimeout(function(){e.className=""},1800)}
+/* fondo animado */
+(function(){var c=$("bg"),x=c.getContext("2d"),P=[],W,H;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
+for(var i=0;i<55;i++)P.push({x:Math.random()*W,y:Math.random()*H,v:.2+Math.random()*.6,r:1+Math.random()*2});
+function f(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,122,26,.35)";P.forEach(function(p){p.y-=p.v;if(p.y<0){p.y=H;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(f)}f()})();
+/* revelar al hacer scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+/* contadores */
+document.querySelectorAll("[data-n]").forEach(function(e){var n=+e.dataset.n,i=0,t=setInterval(function(){i++;e.textContent=Math.round(n*i/30);if(i>=30)clearInterval(t)},40)});
+/* tutoriales */
+var TUT=[
+{n:"⚡ DLSS 5.2",q:"como instalar DLSS 5.2 FiveM",s:["Cierra FiveM y GTA V por completo","Haz copia de tus archivos gráficos originales","Descarga y descomprime el pack DLSS 5.2","Copia los archivos a la ruta indicada en el léeme","Activa DLSS en los ajustes gráficos y elige modo Calidad o Equilibrado"]},
+{n:"🧑 Citizens realistas",q:"citizens realistas FiveM como streamers instalar",s:["Cierra FiveM","Abre %localappdata%\\FiveM\\FiveM.app","Guarda copia de la carpeta citizen original","Pega la carpeta citizen realista del pack","Abre FiveM y revisa que carga sin errores"]},
+{n:"🚀 Optimización",q:"optimizar FiveM mas FPS",s:["Limpia la caché de FiveM (carpeta cache)","Aplica el pack de optimización","Pon el plan de energía en Alto rendimiento","Actualiza los drivers de tu gráfica","Reinicia y prueba en un servidor"]},
+{n:"🎨 Gráficos",q:"graficos realistas FiveM instalar",s:["Descarga el pack gráfico","Copia sus archivos a la carpeta de GTA V indicada","Inicia el juego","Ajusta los efectos desde el menú"]}];
+var ti=0;
+function rt(){$("tt").innerHTML="";TUT.forEach(function(t,i){var b=document.createElement("button");b.className="tab"+(i===ti?" on":"");b.textContent=t.n;b.onclick=function(){ti=i;rt()};$("tt").appendChild(b)});
+var t=TUT[ti],p=$("tp");p.innerHTML='<div class="card"><div class="bar"><i id="pb"></i></div><ol class="steps"></ol><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(t.q)+'">▶ Ver vídeo</a><a class="btn o" href="#packs">Producto</a></div></div>';
+var ol=p.querySelector("ol");t.s.forEach(function(s){var li=document.createElement("li");li.textContent=s;li.onclick=function(){li.classList.toggle("d");var d=ol.querySelectorAll(".d").length;$("pb").style.width=100*d/t.s.length+"%";if(d===t.s.length)toast("¡Tutorial completado! 🎉")};ol.appendChild(li)})}
+rt();
+/* optimizador */
+var G=[{n:"Básica",f:45},{n:"Media",f:90},{n:"Alta",f:150}],O=[{n:"Máximos FPS",m:1.35,t:"Bajo",s:"Off",d:"Rendimiento"},{n:"Equilibrado",m:1,t:"Medio",s:"Medio",d:"Equilibrado"},{n:"Máxima calidad",m:.72,t:"Alto",s:"Alto",d:"Calidad"}];
+var gi=1,oi=1,txt="";
+function op(){var fps=Math.round(G[gi].f*O[oi].m),o=O[oi];$("fp").textContent=fps;$("fb").style.width=Math.min(100,fps/2)+"%";
+txt="Texturas: "+o.t+"\nSombras: "+o.s+"\nDLSS: "+o.d+"\nMSAA: "+(oi===2&&gi===2?"x2":"Off")+"\nDistancia de población: "+(oi===0?"Baja":oi===1?"Media":"Alta")+"\nV-Sync: Off\nLímite FPS: "+(gi===0?"60":"144");$("rec").textContent=txt}
+function sg(id,fn){$(id).querySelectorAll("button").forEach(function(b,i){b.onclick=function(){$(id).querySelectorAll("button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");fn(i);op()}})}
+sg("gp",function(i){gi=i});sg("ob",function(i){oi=i});op();
+$("cp").onclick=function(){try{navigator.clipboard.writeText(txt);toast("Ajustes copiados ✅")}catch(e){toast("Copia el texto manualmente")}};
+/* configs */
+[["🏁 Competitiva","Prioriza FPS y baja latencia para PvP y carreras."],["🎬 Streamer / cinemática","Calidad alta y color realista para grabar y emitir."],["🔋 PC modesto","Todo lo necesario para jugar fluido en equipos básicos."],["🌆 Ciudad realista","Equilibrio con tráfico, peatones y reflejos."]].forEach(function(c){var d=document.createElement("div");d.className="card rv";d.innerHTML="<h3></h3><p style='color:var(--mut)'></p><a class='btn o' href='#packs'>Ver en packs</a>";d.querySelector("h3").textContent=c[0];d.querySelector("p").textContent=c[1];$("cg").appendChild(d);io.observe(d)});
+/* packs */
+var PK=[
+{id:"dlss",c:"DLSS",n:"Pack DLSS 5.2",p:0,f:["Archivos DLSS 5.2","Guía + vídeo","Soporte básico","GRATIS"]},
+{id:"cit",c:"Citizens",n:"Citizens Realistas",p:8.99,f:["Estilo streamer / YouTuber","Instalación guiada","Actualizaciones"]},
+{id:"opt",c:"Optimización",n:"Pack Optimización FPS",p:6.99,f:["Limpieza y ajustes","Más FPS estables","Guía + vídeo"]},
+{id:"cfg",c:"Optimización",n:"Pack Configs Pro",p:5.99,f:["4 configuraciones listas","Competitiva y cinemática","Copiar y pegar"]},
+{id:"full",c:"Todo",n:"Pack Completo",p:19.99,f:["DLSS 5.2 + Citizens + Optimización + Configs","Todos los vídeos","Soporte prioritario"]}];
+var sel={},fc="Todo";
+function rp(){$("pf").innerHTML="";["Todo","DLSS","Citizens","Optimización"].forEach(function(c){var b=document.createElement("button");b.className="tab"+(c===fc?" on":"");b.textContent=c;b.onclick=function(){fc=c;rp()};$("pf").appendChild(b)});
+$("pg").innerHTML="";PK.filter(function(k){return fc==="Todo"||k.c===fc||k.id==="full"}).forEach(function(k){var d=document.createElement("div");d.className="card";d.innerHTML='<span class="tag"></span><h3></h3><div class="price"></div><ul class="f"></ul><button class="btn"></button>';
+d.querySelector(".tag").textContent=k.id==="full"?"Mejor valor":k.c;d.querySelector("h3").textContent=k.n;d.querySelector(".price").textContent=k.p===0?"Gratis":k.p.toFixed(2)+" "+CFG.m;
+var u=d.querySelector("ul");k.f.forEach(function(x){var li=document.createElement("li");li.textContent=x;u.appendChild(li)});
+var b=d.querySelector("button");b.textContent=sel[k.id]?"Quitar ✓":"Añadir";b.onclick=function(){if(sel[k.id]){delete sel[k.id];b.textContent="Añadir"}else{sel[k.id]=1;b.textContent="Quitar ✓";toast(k.n+" añadido 🛒")}up()};$("pg").appendChild(d)})}
+function it(){return PK.filter(function(k){return sel[k.id]})}
+function tot(){return it().reduce(function(a,k){return a+k.p},0)}
+function totTxt(){var t=tot();return t===0?"Gratis":t.toFixed(2)+" "+CFG.m}
+var pmSel="PayPal";
+function msg(){return "Hola! Quiero comprar:\n"+it().map(function(k){return "- "+k.n+" ("+k.p.toFixed(2)+" "+CFG.m+")"}).join("\n")+"\nTotal: "+tot().toFixed(2)+" "+CFG.m+"\nNombre: "+($("nm").value||"(sin nombre)")+"\nPago: "+pmSel}
+function up(){$("cn").textContent=it().length+" packs";$("ct").textContent=totTxt();$("em").href="mailto:"+CFG.email+"?subject="+encodeURIComponent("Pedido FiveM Hub")+"&body="+encodeURIComponent(msg());$("dc").href=CFG.discord;$("ppl").href="https://www.paypal.me/Ezezoyyo/"+tot().toFixed(2)+"EUR"}
+document.querySelectorAll("#pmx button").forEach(function(b){b.onclick=function(){document.querySelectorAll("#pmx button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");pmSel=b.dataset.p;$("ppbox").style.display=pmSel==="PayPal"?"block":"none";$("tjbox").style.display=pmSel==="Tarjeta"?"block":"none";up()}});
+function ok(){if(!it().length){toast("Elige al menos un pack");return false}return true}
+$("send").onclick=function(){if(!ok())return;var em=$("cem").value.trim();if(!em||em.indexOf("@")<0){toast("Pon un email válido para recibir tu código");return}
+var code=tot()===0?"DLSS-FC240F":"FVM-"+Math.random().toString(36).slice(2,8).toUpperCase();
+emailjs.send(EMAILJS.service,EMAILJS.template,{to_email:em,to_name:$("nm").value||"cliente",codigo:code}).then(function(){toast("Te he enviado tu código por email 📨")},function(){toast("No se pudo enviar el email, revisa la dirección")});
+if(tot()===0){return}
+window.open("https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(msg()+"\nEmail: "+em+"\nCódigo generado: "+code),"_blank")};
+$("em").onclick=function(e){if(!ok())e.preventDefault();else up()};
+$("dc").onclick=function(e){if(!ok())e.preventDefault();else{try{navigator.clipboard.writeText(msg())}catch(x){}toast("Pedido copiado, pégalo en Discord")}};
+$("nm").oninput=up;rp();up();
+function payUI(){var free=tot()===0;$("paybox").style.display=free?"none":"block";$("freemsg").style.display=free?"block":"none";$("send").textContent=free?"Obtener gratis y recibir código":"Enviar pedido por WhatsApp"}
+var _oldUp=up;up=function(){_oldUp();payUI()};payUI();
+var EN={s:"bKm57H2oXpzVkNhYJHzrWQ==",i:"3ZvM+fTKTRLQXF/h",c:"ElH7Ercdvn9X6xfhWeRz0axu5+Lo4xJ7JWzsBINcItoF+j9zhqZfvteU/Gb7m3xlKWyKmkw9Uj1+qQrk2h2GuQyZlT9IIOXBv9e35xkg/Kse2Lhlyd0h1BhFW8tPS8Fosq+0ihcn2Dy9krMT4kclMHjqCHRUuTNXFeay"};
+function b6(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+$("un").onclick=async function(){try{var k=await crypto.subtle.importKey("raw",new TextEncoder().encode($("ac").value.trim()),"PBKDF2",false,["deriveKey"]);var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b6(EN.s),iterations:100000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b6(EN.i)},key,b6(EN.c));var o=JSON.parse(new TextDecoder().decode(pt));if(o.v.indexOf("https://")===0&&o.d.indexOf("https://")===0){$("lv").href=o.v;$("ld").href=o.d;$("ul").style.display="block";toast("¡Desbloqueado! 🔓")}}catch(e){toast("Código incorrecto")}};
+</script>
+</body>
+</html>
